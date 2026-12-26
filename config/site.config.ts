@@ -31,9 +31,11 @@ export interface SiteConfig {
     basePath: string;
     assetPrefix: string;
     rssPath: string;
+    rssGuidOrigin: string;
   };
   destinations: {
     github: string;
+    support: string;
     cups: string;
     drivers: string;
     legacyPrinters: string;
@@ -43,6 +45,7 @@ export interface SiteConfig {
     mailingList: string;
     mastodon: string;
     linkedin: string;
+    openCollective: string;
   };
   navigation: {
     primary: NavigationItem[];
@@ -62,13 +65,13 @@ const repoOwner = "OpenPrinting";
 const repoName = "openprinting.github.io";
 const repoSlug = `${repoOwner}/${repoName}` as const;
 const canonicalOrigin =
-  process.env.NEXT_PUBLIC_BASE_URL || "https://openprinting.github.io";
-// This deploys to the OpenPrinting organization *root* Pages site
-// (https://openprinting.github.io/), so the site is served from the domain
-// root and basePath must be empty. `??` (not `||`) so an explicit empty
+  process.env.NEXT_PUBLIC_BASE_URL || "https://openprinting.org";
+// The organization Pages site is served at the custom domain's root,
+// so basePath must be empty. `??` (not `||`) so an explicit empty
 // override is honored; set NEXT_PUBLIC_BASE_PATH only for project-subpath previews.
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const assetPrefix = basePath ? `${basePath}/` : "";
+const supportUrl = "https://github.com/OpenPrinting/cups/discussions/categories/q-a";
 
 export const siteConfig: SiteConfig = {
   repo: {
@@ -94,10 +97,13 @@ export const siteConfig: SiteConfig = {
     basePath,
     assetPrefix,
     rssPath: "/feed.xml",
+    // Keep published RSS identities stable across domain changes and previews.
+    rssGuidOrigin: "https://openprinting.github.io",
   },
   destinations: {
     github: "https://github.com/OpenPrinting",
-    cups: "https://openprinting.github.io/cups/",
+    support: supportUrl,
+    cups: "https://openprinting.org/cups/",
     drivers: "https://openprinting.org/drivers",
     legacyPrinters: "https://openprinting.org/printers",
     monthlyCallMinutes: "http://ftp.pwg.org/pub/pwg/liaison/openprinting/minutes/",
@@ -106,6 +112,7 @@ export const siteConfig: SiteConfig = {
     mailingList: "mailto:printing-architecture@lists.linux-foundation.org",
     mastodon: "https://ubuntu.social/tags/OpenPrinting",
     linkedin: "https://www.linkedin.com/company/openprinting/posts/",
+    openCollective: "https://opencollective.com/openprinting",
   },
   navigation: {
     primary: [
@@ -138,6 +145,7 @@ export const siteConfig: SiteConfig = {
       {
         title: "Community",
         links: [
+          { name: "Get Help", href: supportUrl },
           { name: "GitHub", href: "https://github.com/OpenPrinting" },
           { name: "Google Summer of Code", href: "/gsoc" },
           { name: "Google Season of Docs", href: "/gsod" },
@@ -150,7 +158,7 @@ export const siteConfig: SiteConfig = {
       {
         title: "Resources",
         links: [
-          { name: "CUPS", href: "https://openprinting.github.io/cups/" },
+          { name: "CUPS", href: "https://openprinting.org/cups/" },
           { name: "Printer Database", href: "/printers" },
           { name: "Printer Working Group", href: "https://www.pwg.org/ipp/" },
         ],

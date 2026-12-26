@@ -9,7 +9,17 @@
     "build": "yarn generate && next build && tsx scripts/foomatic/generate-legacy-redirects.ts && tsx scripts/generate-trailing-slash-aliases.ts",
     "verify:urls": "tsx scripts/verify-urls.ts",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "vitest run",
+    "foomatic:pipeline": "tsx scripts/foomatic/data-generate.ts",
+    "foomatic:generate:xml": "tsx scripts/foomatic/generate-from-xml.ts",
+    "foomatic:generate:ppds": "bash scripts/foomatic/generate-ppds.sh",
+    "foomatic:data:combine": "tsx scripts/foomatic/combine-data.ts",
+    "foomatic:data:split": "tsx scripts/foomatic/split-printers.ts && tsx scripts/foomatic/split-drivers.ts",
+    "foomatic:data:vectorize": "tsx scripts/foomatic/vectorize.ts",
+    "foomatic:data:similarity": "tsx scripts/foomatic/compute-similarity.ts",
+    "foomatic:eval": "node tools/eval/metrics.mjs && node tools/eval/check-docs.mjs && node tools/eval/grade.mjs",
+    "assistant:eval": "tsx tools/assistant-eval/run.ts"
   },
   "dependencies": {
     "@giscus/react": "^3.1.0",
@@ -17,15 +27,17 @@
     "@tailwindcss/typography": "^0.5.16",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "fast-xml-parser": "^5.7.0",
+    "dompurify": "^3.5.0",
+    "fast-xml-parser": "^5.12.1",
     "framer-motion": "^12.5.0",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "highlight.js": "^11.7.0",
+    "js-yaml": "^4.1.1",
     "lucide-react": "^0.474.0",
     "mdast-util-to-string": "^3.1.0",
     "minisearch": "^7.2.0",
-    "next": "15.5.21",
+    "next": "15.5.29",
     "next-themes": "^0.4.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -44,6 +56,7 @@
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -52,6 +65,7 @@
     "postcss": "^8",
     "tailwindcss": "^3.4.1",
     "tsx": "^4.21.0",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^4.1.11"
   }
 }
